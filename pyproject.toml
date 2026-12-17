@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantized-weight-outlier-scanner"
+version = "0.1.0"
+description = "Scans tensor weight statistics and activation profiles to flag outlier channels sensitive to INT4 and FP8 quantization"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+quantized-weight-outlier-scanner = "quantized_weight_outlier_scanner.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["quantized_weight_outlier_scanner*"]
